@@ -1,0 +1,19 @@
+# patient data and all derived files - never commit
+input_data/
+data/
+results/
+*.wav
+*.xlsx
+*.xls
+*.csv
+*.mat
+
+# R / MATLAB / Python / OS
+.RData
+.Rhistory
+.Rproj.user/
+*.asv
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

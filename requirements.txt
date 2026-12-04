@@ -1,0 +1,5 @@
+praat-parselmouth>=0.4.3
+numpy
+pandas
+openpyxl
+matplotlib
