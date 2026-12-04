@@ -1,27 +1,11 @@
 # Band-specific HNR in repeated sustained vowels of patients with laryngeal lesions
 
-Code for the analysis in *"Band-specific harmonics-to-noise features in repeated sustained vowels
-of patients with laryngeal lesions"*. The pipeline computes harmonics-to-noise ratio (HNR) in
+The pipeline computes harmonics-to-noise ratio (HNR) in
 formant-defined frequency bands for each production of a sustained /a/, and tests with linear
 mixed-effects models whether the change across repeated productions differs between benign
 lesions, dysplasia and laryngeal squamous cell carcinoma.
 
-**The recordings and clinical data are not included in this repository (patient data).**
-
-## Method in short
-- **F0 and formants** – Praat via parselmouth. F0: `To Pitch (cc)`, 10 ms step, per-patient
-  range [0.75·Q1, 1.5·Q3] from a first pass at 60–700 Hz. Formants: Burg (25 ms window,
-  10 ms step, 5 formants, ceiling 5000 Hz men / 5500 Hz women) + `Track...`; frames with
-  F2 − F1 < 250 Hz or F1 above 1000 Hz (men) / 1150 Hz (women) are rejected; 11-frame running median.
-- **Band limits** – median F1–F4 over the frames of a segment: b0 = [F0/2, F1), b1 = [F1, F2),
-  b2 = [F2, F3), b3 = [F3, F4), b4 = [F4, 5 kHz), b5 = [5 kHz, fs/2).
-- **Band HNR** – in non-overlapping 50 ms voiced windows: least-squares harmonic model with refined
-  F0; noise = Hann-windowed periodogram of the residual (degrees-of-freedom corrected).
-  HNR_b = 10·log10(Σ harmonic power / Σ noise power) over voiced windows.
-  18 features: 6 band HNRs, overall HNR, 6 subtractive (HNR_b − HNR_overall), 5 adjacent-band differences.
-- **Standard measures** – jitter (local, RAP, PPQ5), shimmer (local, local dB, APQ3, APQ5), CPPS (Praat).
-- **Statistics** – per feature `value ~ diagnosis * repetition + (1 | patient) + (1 | sex)`
-  (lme4/lmerTest, REML, Satterthwaite df, emmeans); Benjamini–Hochberg FDR within each family.
+**The recordings and clinical data are not included in this repository**
 
 ## Repository structure
 ```
