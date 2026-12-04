@@ -1,0 +1,21 @@
+{
+  "title": "band-HNR-laryngeal-lesions: band-specific harmonics-to-noise features in repeated sustained vowels",
+  "upload_type": "software",
+  "description": "Code for the analysis in \"Band-specific harmonics-to-noise features in repeated sustained vowels produced by patients with laryngeal lesions\": formant-guided band HNR extraction (MATLAB, Praat via parselmouth) and linear mixed-effects models of changes across repeated productions of /a/ (R). Patient data are not included.",
+  "creators": [
+    {
+      "name": "Skórzewska, Oliwia",
+      "affiliation": "Silesian University of Technology",
+      "orcid": "0009-0004-0910-8488"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "harmonics-to-noise ratio",
+    "voice analysis",
+    "laryngeal lesions",
+    "laryngeal squamous cell carcinoma",
+    "linear mixed-effects models"
+  ]
+}
