@@ -39,10 +39,10 @@ From the repository root:
 
 
 ## Input data
-Put the data in `input_data/` (ignored by git):
+Put the data in `input_data/`
 ```
 input_data/
-  audio/          one WAV file per production of /a/ (mono or stereo, 22 050 Hz)
+  audio/          one WAV file per production of /a/ (mono or stereo, in our case 22 050 Hz)
   manifest.csv    one row per production
   clinical.csv    one row per patient
 ```
