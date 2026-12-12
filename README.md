@@ -40,9 +40,8 @@ From the repository root:
 
 
 ## Statistical model
-For each feature: `feature ~ diagnosis * repetition + sex + (1 | patient)` (lme4/lmerTest, REML,
-Satterthwaite df; EMMs and contrasts with emmeans). Benjamini-Hochberg FDR correction is applied
-separately for each contrast across the features of a set (18 HNR-based features, 8 standard measures).
+For each feature: `feature ~ diagnosis * repetition + sex + (1 | patient)`;
+Benjamini-Hochberg FDR correction is applied for each contrast across the features of a set (18 HNR-based features, 8 standard measures).
 
 ## Supplementary Material
 `supplementary/JoV_Supplement.pdf` - tests of the fixed effects, pairwise between-group contrasts of
