@@ -3,7 +3,8 @@
 #             productions of /a/ depend on the diagnosis?
 #
 # One model per feature:
-#   value ~ diagnosis * repetition + (1 | patient) + (1 | sex)
+#   value ~ diagnosis * repetition + sex + (1 | patient)
+#     sex        = fixed effect (M / F); EMMs are averaged over sex with equal weights
 #     diagnosis  = Benign / Dysplasia / Cancer
 #     repetition = production 1, 2, 3 (factor: no assumption of a linear trend)
 #
@@ -121,7 +122,7 @@ run_set <- function(set) {
   L <- load_data(set); d <- L$d
   emm <- it <- ch <- cc <- an <- co <- re <- fi <- models <- list()
   for (f in L$features) {
-    m <- suppressMessages(lmer(as.formula(paste(f, "~ diagnosis * repetition + (1 | patient) + (1 | sex)")),
+    m <- suppressMessages(lmer(as.formula(paste(f, "~ diagnosis * repetition + sex + (1 | patient)")),
                                data = d, REML = TRUE))
     models[[f]] <- m
     em <- emmeans(m, ~ diagnosis * repetition)
@@ -156,7 +157,8 @@ write_results <- function(R, out) {
   u <- unique(R$d[c("patient", "diagnosis")])
   info <- c(
     "Does the change across repeated productions of /a/ depend on the diagnosis?",
-    "Model: value ~ diagnosis * repetition + (1 | patient) + (1 | sex)   (lme4/lmerTest, REML)",
+    "Model: value ~ diagnosis * repetition + sex + (1 | patient)   (lme4/lmerTest, REML)",
+    "EMMs are averaged over sex with equal weights.",
     sprintf("Data: %d segments, %d patients (Benign %d, Dysplasia %d, Cancer %d).", nrow(R$d), nrow(u),
             sum(u$diagnosis == "Benign"), sum(u$diagnosis == "Dysplasia"), sum(u$diagnosis == "Cancer")),
     if (R$set == "standard") "Features: *_log = log10 of jitter/shimmer in %; shimmer_localdB and CPPS in dB."
@@ -206,6 +208,36 @@ write_results <- function(R, out) {
     par(op)
   }
   invisible(dev.off())
+
+  # compact figures for the supplement: one panel per feature
+  label <- function(f) sub("^HNR_", "HNR ", gsub("_", " ", f))
+  nc <- if (length(R$features) > 9) 6 else 4
+  nr <- ceiling(length(R$features) / nc)
+  panels <- list(
+    residuals_qq     = function(m, f) { r <- resid(m) / sigma(m)
+                         qqnorm(r, main = label(f), xlab = "", ylab = "", pch = 16, cex = 0.4)
+                         qqline(r, col = "grey40") },
+    residuals_fitted = function(m, f) { plot(fitted(m), resid(m) / sigma(m), main = label(f),
+                         xlab = "", ylab = "", pch = 16, cex = 0.4); abline(h = 0, col = "grey40") },
+    patient_qq       = function(m, f) { rp <- ranef(m)$patient[, 1]
+                         qqnorm(rp, main = label(f), xlab = "", ylab = "", pch = 16, cex = 0.5)
+                         qqline(rp, col = "grey40") })
+  axes <- list(residuals_qq = c("Theoretical quantiles", "Standardized residuals"),
+               residuals_fitted = c("Fitted values", "Standardized residuals"),
+               patient_qq = c("Theoretical quantiles", "Patient random intercepts"))
+  for (nm in names(panels)) {
+    for (dev in c("pdf", "png")) {
+      fn <- file.path(out, paste0("fig_", nm, ".", dev))
+      if (dev == "pdf") pdf(fn, width = 2.2 * nc, height = 2.1 * nr)
+      else png(fn, width = 2.2 * nc, height = 2.1 * nr, units = "in", res = 300)
+      par(mfrow = c(nr, nc), mar = c(2.2, 2.2, 1.8, 0.6), oma = c(2, 2, 0, 0),
+          mgp = c(1.2, 0.4, 0), tcl = -0.25, cex.main = 0.9, cex.axis = 0.75)
+      for (f in R$features) panels[[nm]](R$models[[f]], f)
+      mtext(axes[[nm]][1], side = 1, outer = TRUE, line = 0.6, cex = 0.8)
+      mtext(axes[[nm]][2], side = 2, outer = TRUE, line = 0.6, cex = 0.8)
+      invisible(dev.off())
+    }
+  }
 }
 
 for (set in FEATURE_SETS) {

@@ -22,6 +22,7 @@ python/
   fig_trajectories.py        figure: HNR across productions
 R/
   run_lme.R                  linear mixed-effects models
+supplementary/               Supplementary Material of the paper (PDF)
 ```
 
 ## Run order
@@ -34,9 +35,20 @@ From the repository root:
 | 3 | `python python/extract_praat.py` | `data/interim/f0_praat.csv`, `formants_praat.csv` |
 | 4 | `matlab/run_03_features.m` | `data/features/hnr_segments.csv` |
 | 5 | `python python/extract_voice_praat.py` | `data/features/praat_voice.csv` |
-| 6 | `Rscript R/run_lme.R` | `results/lme_hnr/`, `results/lme_standard/` |
+| 6 | `Rscript R/run_lme.R` | `results/lme_hnr/`, `results/lme_standard/` (model outputs, diagnostic plots) |
 | 7 | `python python/fig_trajectories.py` | `results/figures/fig_trajectories.pdf` |
 
+
+## Statistical model
+For each feature: `feature ~ diagnosis * repetition + sex + (1 | patient)` (lme4/lmerTest, REML,
+Satterthwaite df; EMMs and contrasts with emmeans). Benjamini-Hochberg FDR correction is applied
+separately for each contrast across the features of a set (18 HNR-based features, 8 standard measures).
+
+## Supplementary Material
+`supplementary/JoV_Supplement.pdf` - tests of the fixed effects, pairwise between-group contrasts of
+changes for all features, and model diagnostic plots. The tables are produced by `R/run_lme.R`
+(`results/lme_hnr/lme_results.xlsx`, `results/lme_standard/lme_results.xlsx`), the diagnostic plots by
+`R/run_lme.R` and Figure 1 of the paper by `python/fig_trajectories.py`.
 
 ## Input data
 Put the data in `input_data/`
